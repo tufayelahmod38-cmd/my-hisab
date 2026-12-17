@@ -1,0 +1,9 @@
+{
+  "name": "My Hisab",
+  "short_name": "My Hisab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#101114",
+  "description": "Personal money manager"
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><title>My Hisab</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="brand">MY HISAB</div><small id="subtitle">ব্যক্তিগত টাকা-পয়সার হিসাব</small></div><button id="langBtn" class="ghost">English</button></header>
+<main>
+<section class="summary">
+ <div class="sumcard"><small id="lentLabel">আমি পাব</small><strong id="lentTotal">0</strong></div>
+ <div class="sumcard"><small id="paidLabel">আমি দিয়েছি</small><strong id="paidTotal">0</strong></div>
+</section>
+<section class="panel">
+ <h2 id="addTitle">নতুন হিসাব যোগ করুন</h2>
+ <form id="entryForm">
+  <label><span id="personLabel">ব্যক্তির নাম</span><input id="person" required maxlength="60" placeholder="যেমন: Oli"></label>
+  <div class="two">
+   <label><span id="typeLabel">হিসাবের ধরন</span><select id="kind"><option value="পাব">আমি পাব</option><option value="দিয়েছি">আমি দিয়েছি</option></select></label>
+   <label><span id="currencyLabel">মুদ্রা</span><select id="currency"></select></label>
+  </div>
+  <label><span id="amountLabel">টাকার পরিমাণ</span><input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+  <label><span id="noteLabel">নোট (ঐচ্ছিক)</span><input id="note" maxlength="120" placeholder="কারণ / বিস্তারিত"></label>
+  <button class="primary" type="submit" id="saveBtn">হিসাব যোগ করুন</button>
+ </form>
+</section>
+<section class="panel">
+ <div class="sectionhead"><h2 id="historyTitle">লেনদেনের তালিকা</h2><select id="filter"><option value="all">সব</option><option value="পাব">আমি পাব</option><option value="দিয়েছি">আমি দিয়েছি</option></select></div>
+ <div id="entries" class="entries"><p class="empty" id="emptyText">এখনো কোনো হিসাব যোগ করা হয়নি।</p></div>
+</section>
+<section class="panel backup">
+ <h2 id="backupTitle">ব্যাকআপ</h2><p id="backupDesc">ফোন বদলানোর আগে ব্যাকআপ ফাইল ডাউনলোড করে রাখুন। নতুন ফোনে Restore করুন।</p>
+ <div class="two"><button id="exportBtn" class="secondary">Backup ডাউনলোড</button><label class="filebtn"><span id="restoreLabel">Restore</span><input type="file" id="importFile" accept="application/json"></label></div>
+ <p class="tiny" id="privacyNote">এই সংস্করণে হিসাব এই ফোনের ব্রাউজারে থাকে। স্বয়ংক্রিয় Google Cloud Sync এখনো যুক্ত করা হয়নি।</p>
+</section>
+</main>
+<footer>My Hisab · Personal Finance</footer>
+<script src="app.js"></script>
+</body></html>
